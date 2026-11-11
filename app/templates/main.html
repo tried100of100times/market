@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: #ffffff; 
+            color: #111;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 30px 40px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .nav-left { flex: 1; display: flex; gap: 24px; justify-content: flex-start; }
+        .logo { flex: 1; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+        .nav-right { flex: 1; display: flex; justify-content: flex-end; gap: 24px; }
+
+        header a { color: #111; text-decoration: none; transition: opacity 0.2s; }
+        header a:hover { opacity: 0.5; }
+
+        .hero-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
+
+        .hero-image-wrapper {
+            width: 100%;
+            max-width: 650px;
+            height: 70vh;
+            background: #f4f4f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        footer { height: 15px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-left">
+            <a href="/catalog">Catalog</a>
+            <a href="/board" style="opacity: 0.5;">чат</a>
+        </div>
+        <div class="logo">
+            <a href="/" style="color: inherit; text-decoration: none;">Marketplace</a>
+        </div>
+        <div class="nav-right">
+            <!-- Блок для симметрии или дополнительных ссылок справа -->
+        </div>
+    </header>
+
+    <div class="hero-container">
+        <div class="hero-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?q=80&w=1000&auto=format&fit=crop" alt="Hero Visual">
+        </div>
+    </div>
+
+    <footer></footer>
+
+</body>
+</html>

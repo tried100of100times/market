@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: #ffffff; 
+            color: #111; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 30px 40px; 
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 50px;
+        }
+
+        .nav-left { flex: 1; display: flex; gap: 24px; justify-content: flex-start; }
+        .logo { flex: 1; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+        .nav-right { flex: 1; display: flex; justify-content: flex-end; gap: 24px; }
+
+        header a { color: #111; text-decoration: none; transition: opacity 0.2s; }
+        header a:hover { opacity: 0.5; }
+
+        .search-box { margin-bottom: 30px; }
+        input[type="text"] { 
+            padding: 10px 14px; 
+            width: 320px; 
+            background: #fafafa; 
+            border: 1px solid #ddd; 
+            color: #111; 
+            font-size: 13px;
+            outline: none;
+        }
+        button { 
+            padding: 10px 20px; 
+            background: #111; 
+            border: none; 
+            color: #fff; 
+            cursor: pointer; 
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }
+        .card { border: 1px solid #eee; padding: 15px; background: #fafafa; text-align: center; transition: border-color 0.2s; }
+        .card:hover { border-color: #111; }
+        .card img { max-width: 100%; height: 120px; object-fit: contain; background: #fff; margin-bottom: 10px; }
+        .part-num { font-weight: 600; color: #111; font-size: 12px; margin-top: 5px; }
+        .bl-id { font-size: 11px; color: #666; }
+        .part-name { font-size: 11px; color: #888; margin-top: 4px; }
+
+        .pagination {
+            margin: 50px 0;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .pagination a {
+            color: #111;
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid #ddd;
+            background: #fafafa;
+            transition: border-color 0.2s;
+        }
+        .pagination a:hover { border-color: #111; }
+        .pagination span.current {
+            padding: 10px 20px;
+            background: #111;
+            color: #fff;
+            font-weight: 600;
+        }
+        .pagination span.disabled {
+            color: #ccc;
+            padding: 10px 20px;
+            border: 1px solid #eee;
+            background: #fff;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-left">
+            <a href="/catalog">Catalog</a>
+            <a href="/board" style="opacity: 0.5;">чат</a>
+        </div>
+        <div class="logo">
+            <a href="/" style="color: inherit; text-decoration: none;">Marketplace</a>
+        </div>
+        <div class="nav-right"></div>
+    </header>
+
+    <div class="search-box">
+        <form action="/catalog" method="GET">
+            <input type="text" name="q" value="{{ search_query }}" placeholder="Part # or BrickLink ID (e.g. 71708)">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <div class="grid">
+        {% for part in parts %}
+        <a href="/part/{{ part[0] }}" style="text-decoration: none; color: inherit;">
+            <div class="card">
+                {% if part[2] %}
+                    <img src="{{ part[2] }}" alt="{{ part[3] }}">
+                {% else %}
+                    <div style="height:120px; background:#eee; display:flex; align-items:center; justify-content:center; color:#999; font-size:11px;">No Image</div>
+                {% endif %}
+                <div class="part-num">{{ part[0] }}</div>
+                <div class="bl-id">BL: {{ part[1] or 'N/A' }}</div>
+                <div class="part-name">{{ part[3] }}</div>
+            </div>
+        </a>
+        {% else %}
+        <p style="font-size: 13px; color: #585757;">Nothing found.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Пагинация -->
+    {% if parts or current_page > 1 %}
+    <div class="pagination">
+        {% if current_page > 1 %}
+            <a href="/catalog?q={{ search_query }}&page={{ current_page - 1 }}">← Prev</a>
+        {% else %}
+            <span class="disabled">← Prev</span>
+        {% endif %}
+
+        <span class="current">Page {{ current_page }}</span>
+
+        {% if parts|length == 36 %}
+            <a href="/catalog?q={{ search_query }}&page={{ current_page + 1 }}">Next →</a>
+        {% else %}
+            <span class="disabled">Next →</span>
+        {% endif %}
+    </div>
+    {% endif %}
+
+</body>
+</html>

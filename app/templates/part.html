@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Part {{ part[0] }} — Marketplace</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: #ffffff; 
+            color: #111; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 30px 40px; 
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 50px;
+        }
+
+        .nav-left { flex: 1; display: flex; gap: 24px; justify-content: flex-start; }
+        .logo { flex: 1; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+        .nav-right { flex: 1; display: flex; justify-content: flex-end; gap: 24px; }
+
+        header a { color: #111; text-decoration: none; transition: opacity 0.2s; }
+        header a:hover { opacity: 0.5; }
+
+        .back-link {
+            display: inline-block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            text-decoration: none;
+            margin-bottom: 30px;
+        }
+        .back-link:hover { color: #111; }
+
+        .part-container {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .part-gallery {
+            border: 1px solid #eee;
+            background: #fafafa;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .part-gallery img {
+            max-width: 100%;
+            height: 300px;
+            object-fit: contain;
+            background: #fff;
+            margin-bottom: 15px;
+        }
+
+        .thumbnails {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .thumbnails img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            border: 1px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .part-info h1 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .meta-row {
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .meta-label {
+            font-weight: 600;
+            color: #111;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-left">
+            <a href="/catalog">Catalog</a>
+            <a href="/board" style="opacity: 0.5;">чат</a>
+        </div>
+        <div class="logo">
+            <a href="/" style="color: inherit; text-decoration: none;">Marketplace</a>
+        </div>
+        <div class="nav-right"></div>
+    </header>
+
+    <a href="/catalog" class="back-link">← Back to Catalog</a>
+
+    <div class="part-container">
+        <!-- Галерея картинок -->
+        <div class="part-gallery">
+            {% if images and images|length > 0 %}
+                <img src="{{ images[0] }}" alt="{{ part[1] }}" id="main-image">
+                {% if images|length > 1 %}
+                    <div class="thumbnails">
+                        {% for img in images %}
+                            <img src="{{ img }}" alt="Thumbnail" onclick="document.getElementById('main-image').src='{{ img }}'">
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% else %}
+                <div style="height: 300px; background: #eee; display: flex; align-items: center; justify-content: center; color: #999; font-size: 12px; text-transform: uppercase; letter-spacing: 1px;">No Image Available</div>
+            {% endif %}
+        </div>
+
+        <!-- Информация о детали -->
+        <div class="part-info">
+            <div class="meta-label">Part Number</div>
+            <div class="meta-row" style="font-size: 16px; font-weight: 700; color: #111;">{{ part[0] }}</div>
+
+            <div class="meta-label">Name</div>
+            <div class="meta-row">{{ part[1] }}</div>
+
+            <div class="meta-label">BrickLink ID</div>
+            <div class="meta-row">{{ part[2] if part[2] else 'N/A' }}</div>
+        </div>
+    </div>
+
+</body>
+</html>
